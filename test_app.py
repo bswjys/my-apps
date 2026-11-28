@@ -382,7 +382,8 @@ async def main():
         async with page.expect_download() as dl_info:
             await page.click("#exportBtn")
         dl = await dl_info.value
-        path = os.path.join(SHOTS, "backup.json")
+        path = os.path.join(BASE, ".dev", "backup.json")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         await dl.save_as(path)
         data = json.load(open(path, encoding="utf-8"))
         check("백업 파일", data.get("app") == "my-apps" and len(data.get("custom", [])) == 1, str(data)[:120])
@@ -401,7 +402,7 @@ async def main():
         check("불러오기 19개", len(await card_ids(page)) == 19)
 
         # 잘못된 파일
-        bad = os.path.join(SHOTS, "bad.json")
+        bad = os.path.join(BASE, ".dev", "bad.json")
         open(bad, "w", encoding="utf-8").write("{이건 JSON 이 아님")
         await page.click("#moreBtn")
         await page.wait_for_selector("#moreSheet.is-open")
