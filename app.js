@@ -831,6 +831,9 @@
       save();
       renderGuide();
     });
+    $('#copyAppUrl').addEventListener('click', function () {
+      copyText('https://bswjys.github.io/my-apps/');
+    });
     $('#guideReset').addEventListener('click', function () {
       if (!Object.keys(state.guide).length) { showToast('아직 체크한 앱이 없어요'); return; }
       state.guide = {};
