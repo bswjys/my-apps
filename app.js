@@ -1,12 +1,12 @@
 /* 내 웹앱 — 앱 런처
- * 만든 순서대로 20개 웹앱을 모아 두고, 즐겨찾기·검색·필터·폰 이사 체크를 담당한다.
+ * 만든 순서대로 22개 웹앱을 모아 두고, 즐겨찾기·검색·필터·폰 이사 체크를 담당한다.
  * 기록은 이 폰(localStorage)에만 저장한다. 외부로 보내는 요청은 없다.
  */
 (function () {
   'use strict';
 
   var KEY = 'my-apps.v1';
-  var BASE_N = 21;
+  var BASE_N = 22;
 
   var SEED = [
     { id: 'lcs-family-lab', n: 1, name: 'LCS LAB 가정사역', url: 'https://bswjys.github.io/lcs-family-lab/', cat: '기타', store: 'web', date: '2026-11-21', emoji: '🏡', desc: '가정사역·부흥회·상담 안내 홈페이지' },
@@ -29,7 +29,8 @@
     { id: 'fixed-cost', n: 18, name: '고정비용 가계부', url: 'https://bswjys.github.io/fixed-cost/', cat: '생활/가계', store: 'phone', date: '2026-11-28', emoji: '💳', desc: '이자·렌탈·통신·보험·할부 월 고정지출 관리' },
     { id: 'days-left', n: 19, name: '남은날수', url: 'https://bswjys.github.io/days-left/', cat: '생활/가계', store: 'phone', date: '2026-11-29', emoji: '⏳', desc: '세탁물·택배·시험·기념일 D-day 관리' },
     { id: 'gift-book', n: 20, name: '경조사 장부', url: 'https://bswjys.github.io/gift-book/', cat: '생활/가계', store: 'phone', date: '2026-11-29', emoji: '📒', desc: '주고받은 경조사비·사람별 정산·답례 관리' },
-    { id: 'lcs-minutes', n: 21, name: 'LCS LAB 회의록', url: 'https://bswjys.github.io/lcs-minutes/', cat: '기타', store: 'share', date: '2026-11-29', emoji: '📝', desc: '두 디렉터가 함께 쓰는 회의록·결정·할 일' }
+    { id: 'lcs-minutes', n: 21, name: 'LCS LAB 회의록', url: 'https://bswjys.github.io/lcs-minutes/', cat: '기타', store: 'share', date: '2026-11-29', emoji: '📝', desc: '두 디렉터가 함께 쓰는 회의록·결정·할 일' },
+    { id: 'people-note', n: 22, name: '사람노트', url: 'https://bswjys.github.io/people-note/', cat: '생활/가계', store: 'phone', date: '2026-11-30', emoji: '👥', desc: '생일 D-day·안부 주기·마지막 만남·경조사·선물 타임라인' }
   ].map(function (a) {
     a.custom = false;
     return a;
