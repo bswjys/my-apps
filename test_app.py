@@ -5,14 +5,14 @@
 
 검증 항목
   · PWA 자원(manifest·sw·아이콘 180/192/512/maskable)과 첫 화면
-  · 기본 정렬 = 만든 순서 #01 → #18 (18개 전부, 이름·날짜·배지·링크 확인)
-  · 최신 순 토글(#18 → #01)과 되돌리기
-  · 필터 칩 7종 개수(전체 18·공유 5·폰 저장 12·가족 5·생활 8·공부 4)와 동작
+  · 기본 정렬 = 만든 순서 #01 → #20 (20개 전부, 이름·날짜·배지·링크 확인)
+  · 최신 순 토글(#20 → #01)과 되돌리기
+  · 필터 칩 7종 개수(전체 20·공유 5·폰 저장 14·가족 5·생활 10·공부 4)와 동작
   · 검색(이름·설명·대소문자 무시·없는 말 → 빈 상태 → 전체 보기)
   · 즐겨찾기 토글 · 요약/칩 개수 반영 · 즐겨찾기 필터 · 새로고침 유지
-  · 폰 바꾸기 체크 시트: 3단계 안내, 공유 5/폰 12/홈 1 목록, 체크·진행률·새로고침 유지·전체 지우기
+  · 폰 바꾸기 체크 시트: 3단계 안내, 공유 5/폰 14/홈 1 목록, 체크·진행률·새로고침 유지·전체 지우기
   · 카드 ⋯ 메뉴: 즐겨찾기·주소 복사·숨기기·되돌리기, 숨긴 앱 목록 복원
-  · 앱 직접 추가(이름/주소 검증, https 자동, 중복 거절, #19 번호, 새로고침 유지, 삭제)
+  · 앱 직접 추가(이름/주소 검증, https 자동, 중복 거절, #21 번호, 새로고침 유지, 삭제)
   · JSON 백업 내려받기 / 불러오기 / 잘못된 파일 거절
   · 처음 상태로 되돌리기
   · 시트 열림 동안 배경 스크롤 잠금·닫으면 위치 복원·Esc 닫기
@@ -82,7 +82,7 @@ async def card_nums(page):
 async def clear_state(page):
     await page.evaluate("localStorage.clear()")
     await page.reload(wait_until="domcontentloaded")
-    await wait_cards(page, 18)
+    await wait_cards(page, 20)
 
 
 async def main():
@@ -106,13 +106,13 @@ async def main():
         # ── 1. 첫 화면 ───────────────────────────────
         print("\n[1] 첫 화면 · PWA")
         await page.goto(base, wait_until="networkidle")
-        await wait_cards(page, 18)
+        await wait_cards(page, 20)
         check("title", (await page.title()) == "내 웹앱", await page.title())
-        check("요약 합계 18", (await page.inner_text("#sumTotal")) == "18")
-        check("앱 카드 18개", len(await card_ids(page)) == 18)
+        check("요약 합계 20", (await page.inner_text("#sumTotal")) == "20")
+        check("앱 카드 20개", len(await card_ids(page)) == 20)
         check("첫 카드 = #01", (await card_nums(page))[0] == "#01")
-        check("마지막 카드 = #18", (await card_nums(page))[-1] == "#18")
-        check("결과 문구", "18" in (await page.inner_text("#resultLine")))
+        check("마지막 카드 = #20", (await card_nums(page))[-1] == "#20")
+        check("결과 문구", "20" in (await page.inner_text("#resultLine")))
 
         for f in ["manifest.webmanifest", "sw.js", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"]:
             r = await page.request.get(base + f)
@@ -136,18 +136,19 @@ async def main():
         ids = await card_ids(page)
         expected = ["lcs-family-lab", "study-planner", "bible-reading", "baby-feeding", "bible-typing",
                     "harang-math", "couple-love", "daily-todo", "place-diary", "bbung-note", "my-things",
-                    "hospital-note", "fuel-diary", "qx9-note", "coupon-box", "receipt-box", "baby-med", "fixed-cost"]
-        check("18개 순서 일치", ids == expected, str(ids))
+                    "hospital-note", "fuel-diary", "qx9-note", "coupon-box", "receipt-box", "baby-med", "fixed-cost",
+                    "days-left", "gift-book"]
+        check("20개 순서 일치", ids == expected, str(ids))
 
         nums = await card_nums(page)
-        check("번호 #01~#18", nums == [f"#{i:02d}" for i in range(1, 19)], str(nums))
+        check("번호 #01~#20", nums == [f"#{i:02d}" for i in range(1, 21)], str(nums))
 
         dates = await page.eval_on_selector_all(".app-card .app-date", "e => e.map(x => x.textContent.trim())")
         check("날짜 표기(11.21)", dates[0] == "11.21", dates[0])
 
         badges = await page.eval_on_selector_all(".app-card .badge", "e => e.map(x => x.textContent.trim())")
         check("공유 배지 5개", badges.count("☁️ 실시간 공유") == 5, str(badges.count("☁️ 실시간 공유")))
-        check("폰 저장 배지 12개", badges.count("📱 내 폰 저장") == 12, str(badges.count("📱 내 폰 저장")))
+        check("폰 저장 배지 14개", badges.count("📱 내 폰 저장") == 14, str(badges.count("📱 내 폰 저장")))
         check("홈페이지 배지 1개", badges.count("🌐 홈페이지") == 1)
 
         name1 = (await page.inner_text(".app-card[data-id='lcs-family-lab'] .app-name")).strip()
@@ -168,7 +169,7 @@ async def main():
         await page.click(".sort-btn[data-sort='desc']")
         await page.wait_for_timeout(120)
         ids_desc = await card_ids(page)
-        check("최신 순 첫 카드 = fixed-cost", ids_desc[0] == "fixed-cost", str(ids_desc[:2]))
+        check("최신 순 첫 카드 = gift-book", ids_desc[0] == "gift-book", str(ids_desc[:2]))
         check("최신 순 마지막 = lcs-family-lab", ids_desc[-1] == "lcs-family-lab")
         check("최신 순 aria-pressed", (await page.get_attribute(".sort-btn[data-sort='desc']", "aria-pressed")) == "true")
         check("최신 순 토글 표시", "is-on" in ((await page.get_attribute(".sort-btn[data-sort='desc']", "class")) or ""))
@@ -185,20 +186,20 @@ async def main():
         await wait_cards(page, 5)
         check("공유 필터 5개", len(await card_ids(page)) == 5)
         await page.click(".chip[data-chip='phone']")
-        await wait_cards(page, 12)
-        check("폰 저장 필터 12개", len(await card_ids(page)) == 12)
+        await wait_cards(page, 14)
+        check("폰 저장 필터 14개", len(await card_ids(page)) == 14)
         await page.click(".chip[data-chip='cat-family']")
         await wait_cards(page, 5)
         check("가족 필터 5개", len(await card_ids(page)) == 5)
         await page.click(".chip[data-chip='cat-life']")
-        await wait_cards(page, 8)
-        check("생활 필터 8개", len(await card_ids(page)) == 8)
+        await wait_cards(page, 10)
+        check("생활 필터 10개", len(await card_ids(page)) == 10)
         await page.click(".chip[data-chip='cat-faith']")
         await wait_cards(page, 4)
         check("공부 필터 4개", len(await card_ids(page)) == 4)
         check("필터 is-on", "is-on" in ((await page.get_attribute(".chip[data-chip='cat-faith']", "class")) or ""))
         await page.click(".chip[data-chip='all']")
-        await wait_cards(page, 18)
+        await wait_cards(page, 20)
 
         # ── 5. 검색 ──────────────────────────────────
         print("\n[5] 검색")
@@ -206,8 +207,8 @@ async def main():
         await wait_cards(page, 3)
         check("'성경' 3개", len(await card_ids(page)) == 3, str(await card_ids(page)))
         await page.click("#searchClear")
-        await wait_cards(page, 18)
-        check("지우기 → 18개", len(await card_ids(page)) == 18)
+        await wait_cards(page, 20)
+        check("지우기 → 20개", len(await card_ids(page)) == 20)
         await page.fill("#searchInput", "QX")
         await wait_cards(page, 1)
         check("대소문자 무시", (await card_ids(page)) == ["qx9-note"])
@@ -215,8 +216,8 @@ async def main():
         await page.wait_for_selector("#empty:not([hidden])")
         check("빈 상태 표시", await page.is_visible("#empty"))
         await page.click("#emptyReset")
-        await wait_cards(page, 18)
-        check("전체 보기 복귀", len(await card_ids(page)) == 18)
+        await wait_cards(page, 20)
+        check("전체 보기 복귀", len(await card_ids(page)) == 20)
         check("검색어 초기화", (await page.input_value("#searchInput")) == "")
 
         # ── 6. 즐겨찾기 ──────────────────────────────
@@ -232,13 +233,13 @@ async def main():
         await wait_cards(page, 1)
         check("즐겨찾기 필터 1개", (await card_ids(page)) == ["bible-typing"])
         await page.reload(wait_until="domcontentloaded")
-        await wait_cards(page, 18)
+        await wait_cards(page, 20)
         check("새로고침 뒤 유지", "is-on" in ((await page.get_attribute(".app-card[data-id='bible-typing'] .star", "class")) or ""))
         await page.click(".app-card[data-id='bible-typing'] .star")
         await page.wait_for_timeout(100)
         check("즐겨찾기 해제", "1 즐겨찾기" not in re.sub(r"\s+", " ", await page.inner_text("#sumCounts")))
         await page.click(".chip[data-chip='all']")
-        await wait_cards(page, 18)
+        await wait_cards(page, 20)
 
         # ── 7. 시트 배경 잠금 · 스크롤 복원 ──────────
         print("\n[6-1] 시트 배경 잠금 · 스크롤 복원")
@@ -270,26 +271,26 @@ async def main():
         phone_items = await page.locator("#guidePhoneList .check-item").count()
         web_items = await page.locator("#guideWebList .check-item").count()
         check("공유 5개 목록", share_items == 5, str(share_items))
-        check("폰 저장 12개 목록", phone_items == 12, str(phone_items))
+        check("폰 저장 14개 목록", phone_items == 14, str(phone_items))
         check("홈페이지 1개 목록", web_items == 1, str(web_items))
         check("3단계 안내", await page.locator(".guide-steps li").count() == 3)
         steps = await page.inner_text(".guide-steps")
         check("① GitHub 주소 안내", "GitHub" in steps)
         check("② 방 코드 안내", "방 코드" in steps)
         check("③ 기기 간 직접 전송 안내", "직접 전송" in steps)
-        check("진행률 0/18", (await page.inner_text("#guideCount")) == "0 / 18", await page.inner_text("#guideCount"))
-        check("상단 진행 0/18", (await page.inner_text("#guideProgress")) == "0/18")
+        check("진행률 0/20", (await page.inner_text("#guideCount")) == "0 / 20", await page.inner_text("#guideCount"))
+        check("상단 진행 0/20", (await page.inner_text("#guideProgress")) == "0/20")
 
         await page.click("#guideShareList .check-item:nth-child(1) .check-box")
         await page.click("#guidePhoneList .check-item:nth-child(1) .check-box")
         await page.wait_for_timeout(150)
-        check("체크 2개", (await page.inner_text("#guideCount")) == "2 / 18", await page.inner_text("#guideCount"))
+        check("체크 2개", (await page.inner_text("#guideCount")) == "2 / 20", await page.inner_text("#guideCount"))
         check("공유 상태 1/5", (await page.inner_text("#guideShareStatus")) == "1/5")
-        check("폰 저장 상태 1/12", (await page.inner_text("#guidePhoneStatus")) == "1/12")
+        check("폰 저장 상태 1/14", (await page.inner_text("#guidePhoneStatus")) == "1/14")
         checked = await page.get_attribute("#guideShareList .check-item:nth-child(1) .check-box", "aria-checked")
         check("체크박스 aria-checked", checked == "true", str(checked))
         pct = await page.get_attribute("#guideBar", "aria-valuenow")
-        check("진행률 11%", pct == "11", str(pct))
+        check("진행률 10%", pct == "10", str(pct))
         await page.evaluate("document.querySelector('#guideSheet .sheet-body').scrollTop = 0")
         await page.evaluate("document.getElementById('toast').classList.remove('is-show')")
         await page.evaluate("document.getElementById('toast').hidden = true")
@@ -301,13 +302,13 @@ async def main():
         check("시트 닫힘", "is-open" not in ((await page.get_attribute("#guideSheet", "class")) or ""))
 
         await page.reload(wait_until="domcontentloaded")
-        await wait_cards(page, 18)
-        check("체크 새로고침 유지", (await page.inner_text("#guideProgress")) == "2/18", await page.inner_text("#guideProgress"))
+        await wait_cards(page, 20)
+        check("체크 새로고침 유지", (await page.inner_text("#guideProgress")) == "2/20", await page.inner_text("#guideProgress"))
         await page.click("#guideBtn")
         await page.wait_for_selector("#guideSheet.is-open")
         await page.click("#guideReset")
         await page.wait_for_timeout(150)
-        check("체크 전체 지우기", (await page.inner_text("#guideCount")) == "0 / 18")
+        check("체크 전체 지우기", (await page.inner_text("#guideCount")) == "0 / 20")
         await page.keyboard.press("Escape")
         await page.wait_for_timeout(300)
         check("Esc 로 닫힘", "is-open" not in ((await page.get_attribute("#guideSheet", "class")) or ""))
@@ -321,13 +322,13 @@ async def main():
         check("카드 메뉴 항목", all(k in menu_txt for k in ["즐겨찾기 추가", "주소 복사", "숨기기"]))
         await page.click("#cardMenu [data-act='sheet-hide']")
         await page.wait_for_timeout(200)
-        await wait_cards(page, 17)
-        check("숨기기 → 17개", len(await card_ids(page)) == 17)
+        await wait_cards(page, 19)
+        check("숨기기 → 19개", len(await card_ids(page)) == 19)
         check("숨긴 앱 카운트", (await page.text_content("#hiddenCount")).strip() == "1개")
         check("숨긴 앱 제외", "qx9-note" not in await card_ids(page))
         check("되돌리기 토스트", await page.is_visible("#toastAction"))
         await page.click("#toastAction")
-        await wait_cards(page, 18)
+        await wait_cards(page, 20)
         check("숨기기 되돌림", "qx9-note" in await card_ids(page))
 
         await page.click("#moreBtn")
@@ -353,13 +354,13 @@ async def main():
         await page.select_option("#addStore", "share")
         await page.click("#addSubmit")
         await page.wait_for_timeout(320)
-        await wait_cards(page, 19)
-        check("추가 후 19개", len(await card_ids(page)) == 19)
+        await wait_cards(page, 21)
+        check("추가 후 21개", len(await card_ids(page)) == 21)
         new_id = (await card_ids(page))[-1]
-        check("추가 앱 #19", (await page.inner_text(f".app-card[data-id='{new_id}'] .app-num")) == "#19")
+        check("추가 앱 #21", (await page.inner_text(f".app-card[data-id='{new_id}'] .app-num")) == "#21")
         check("https 자동", (await page.get_attribute(f".app-card[data-id='{new_id}'] .open-btn", "href")) == "https://example.com/house-rules")
         check("추가 배지", "내가 추가" in (await page.inner_text(f".app-card[data-id='{new_id}']")))
-        check("요약 19", (await page.inner_text("#sumTotal")) == "19")
+        check("요약 21", (await page.inner_text("#sumTotal")) == "21")
 
         await page.click("#addBtn")
         await page.wait_for_selector("#addSheet.is-open")
@@ -372,8 +373,8 @@ async def main():
         await page.wait_for_timeout(300)
 
         await page.reload(wait_until="domcontentloaded")
-        await page.wait_for_function("document.querySelectorAll('.app-card').length === 19")
-        check("추가 앱 새로고침 유지", len(await card_ids(page)) == 19)
+        await page.wait_for_function("document.querySelectorAll('.app-card').length === 21")
+        check("추가 앱 새로고침 유지", len(await card_ids(page)) == 21)
 
         # ── 10. 백업 · 불러오기 ─────────────────────
         print("\n[10] JSON 백업 · 불러오기")
@@ -392,14 +393,14 @@ async def main():
         # 초기화 후 불러오기
         await page.click("#resetBtn")
         await page.wait_for_timeout(320)
-        await wait_cards(page, 18)
-        check("초기화 18개", len(await card_ids(page)) == 18)
+        await wait_cards(page, 20)
+        check("초기화 20개", len(await card_ids(page)) == 20)
         await page.click("#moreBtn")
         await page.wait_for_selector("#moreSheet.is-open")
         await page.set_input_files("#importFile", path)
         await page.wait_for_timeout(500)
-        await wait_cards(page, 19)
-        check("불러오기 19개", len(await card_ids(page)) == 19)
+        await wait_cards(page, 21)
+        check("불러오기 21개", len(await card_ids(page)) == 21)
 
         # 잘못된 파일
         bad = os.path.join(BASE, ".dev", "bad.json")
@@ -416,8 +417,8 @@ async def main():
         await page.wait_for_selector("#cardSheet.is-open")
         await page.click("#cardMenu [data-act='sheet-delete']")
         await page.wait_for_timeout(300)
-        await wait_cards(page, 18)
-        check("추가 앱 삭제", len(await card_ids(page)) == 18)
+        await wait_cards(page, 20)
+        check("추가 앱 삭제", len(await card_ids(page)) == 20)
 
         # ── 11. 화면 · 접근성 ───────────────────────
         print("\n[11] 화면 · 접근성")
@@ -467,14 +468,14 @@ async def main():
         await context.set_offline(True)
         try:
             await page.reload(wait_until="domcontentloaded")
-            await wait_cards(page, 18, timeout=6000)
-            check("오프라인 18개", len(await card_ids(page)) == 18)
+            await wait_cards(page, 20, timeout=6000)
+            check("오프라인 20개", len(await card_ids(page)) == 20)
         except Exception as e:
-            check("오프라인 18개", False, str(e)[:120])
+            check("오프라인 20개", False, str(e)[:120])
         finally:
             await context.set_offline(False)
         await page.reload(wait_until="domcontentloaded")
-        await wait_cards(page, 18)
+        await wait_cards(page, 20)
 
         # ── 14. 오류 · 외부 전송 ────────────────────
         print("\n[14] 오류 · 외부 전송")

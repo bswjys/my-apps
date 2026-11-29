@@ -1,12 +1,12 @@
 /* 내 웹앱 — 앱 런처
- * 만든 순서대로 18개 웹앱을 모아 두고, 즐겨찾기·검색·필터·폰 이사 체크를 담당한다.
+ * 만든 순서대로 20개 웹앱을 모아 두고, 즐겨찾기·검색·필터·폰 이사 체크를 담당한다.
  * 기록은 이 폰(localStorage)에만 저장한다. 외부로 보내는 요청은 없다.
  */
 (function () {
   'use strict';
 
   var KEY = 'my-apps.v1';
-  var BASE_N = 18;
+  var BASE_N = 20;
 
   var SEED = [
     { id: 'lcs-family-lab', n: 1, name: 'LCS LAB 가정사역', url: 'https://bswjys.github.io/lcs-family-lab/', cat: '기타', store: 'web', date: '2026-11-21', emoji: '🏡', desc: '가정사역·부흥회·상담 안내 홈페이지' },
@@ -26,7 +26,9 @@
     { id: 'coupon-box', n: 15, name: '쿠폰함', url: 'https://bswjys.github.io/coupon-box/', cat: '생활/가계', store: 'phone', date: '2026-11-28', emoji: '🎟️', desc: '기프티콘·쿠폰 만료일 D-day 및 바코드 모음' },
     { id: 'receipt-box', n: 16, name: '영수증함', url: 'https://bswjys.github.io/receipt-box/', cat: '생활/가계', store: 'phone', date: '2026-11-28', emoji: '🧾', desc: '영수증 사진 자동 크롭 보관·지출 모음' },
     { id: 'baby-med', n: 17, name: '우리 아기 약·병원', url: 'https://bswjys.github.io/baby-med/', cat: '가족/육아', store: 'share', date: '2026-11-28', emoji: '💊', desc: '아기 약 복용·병원 방문·처방전 기록 공유' },
-    { id: 'fixed-cost', n: 18, name: '고정비용 가계부', url: 'https://bswjys.github.io/fixed-cost/', cat: '생활/가계', store: 'phone', date: '2026-11-28', emoji: '💳', desc: '이자·렌탈·통신·보험·할부 월 고정지출 관리' }
+    { id: 'fixed-cost', n: 18, name: '고정비용 가계부', url: 'https://bswjys.github.io/fixed-cost/', cat: '생활/가계', store: 'phone', date: '2026-11-28', emoji: '💳', desc: '이자·렌탈·통신·보험·할부 월 고정지출 관리' },
+    { id: 'days-left', n: 19, name: '남은날수', url: 'https://bswjys.github.io/days-left/', cat: '생활/가계', store: 'phone', date: '2026-11-29', emoji: '⏳', desc: '세탁물·택배·시험·기념일 D-day 관리' },
+    { id: 'gift-book', n: 20, name: '경조사 장부', url: 'https://bswjys.github.io/gift-book/', cat: '생활/가계', store: 'phone', date: '2026-11-29', emoji: '📒', desc: '주고받은 경조사비·사람별 정산·답례 관리' }
   ].map(function (a) {
     a.custom = false;
     return a;
